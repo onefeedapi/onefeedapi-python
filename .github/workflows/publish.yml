@@ -1,1 +1,19 @@
-
+name: Publish verified Python wheel
+on: workflow_dispatch
+permissions: {}
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main' && github.repository == 'onefeedapi/onefeedapi-python'
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - name: Download and verify the reviewed release
+        run: |
+          mkdir dist
+          wheel=onefeedapi-0.1.0-py3-none-any.whl
+          curl --proto '=https' -fsSL --retry 3 "https://github.com/onefeedapi/onefeedapi-python/releases/download/v0.1.0/$wheel" -o "dist/$wheel"
+          echo "71a2abc8526ce10a83c2e0e56bc1af234e7b8e4d03e14ba249f15374c74d68b4  dist/$wheel" | sha256sum --check
+      - name: Publish with PyPI trusted publishing
+        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086
