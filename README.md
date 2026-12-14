@@ -6,7 +6,9 @@
 python -m pip install onefeedapi
 ```
 
-List Xiaohongshu endpoints without an API key.
+List Xiaohongshu endpoints without an API key. Save the example as `catalog_demo.py` and run `python catalog_demo.py`.
+
+首次运行只读取接口目录。返回的小红书接口 ID 可用于下一步查看参数和定价。
 
 ```python
 from onefeedapi import OneFeedAPI
