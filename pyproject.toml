@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "onefeedapi"
+version = "0.1.0"
+description = "A Python client for OneFeedAPI social data"
+requires-python = ">=3.9"
+readme = "README.md"
+authors = [{name = "OneFeedAPI"}]
+
+[project.urls]
+Homepage = "https://onefeedapi.com/"
+Repository = "https://github.com/onefeedapi/onefeedapi-python"
+[tool.setuptools]
+py-modules = ["onefeedapi"]
