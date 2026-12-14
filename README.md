@@ -1,6 +1,12 @@
 # OneFeedAPI for Python
 
-Clone this repository. Run `python -m unittest` offline. Use Python 3.9+ and install locally with `python -m pip install .`.
+[Python SDK on PyPI](https://pypi.org/project/onefeedapi/) · Python 3.9+
+
+```sh
+python -m pip install onefeedapi
+```
+
+List Xiaohongshu endpoints without an API key.
 
 ```python
 from onefeedapi import OneFeedAPI
@@ -14,6 +20,8 @@ Paid example with ONEFEED_API_KEY set in your environment:
 response = api.call('xiaohongshu.notes.search', {'query': '露营'}, max_price='0.02')
 print(response['data'], response.get('page'), response.get('meta', {}).get('billing'))
 ```
+
+For local development, clone this repository and run `python -m unittest` offline.
 
 GET endpoints only. Keep identifiers as strings. Reuse idempotency_key only for an identical retry. No automatic retries. APIError includes request_id and billing when provided.
 
