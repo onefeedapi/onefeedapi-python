@@ -32,3 +32,9 @@ GET endpoints only. Keep identifiers as strings. Reuse idempotency_key only for 
 [Docs](https://onefeedapi.com/docs/?utm_source=github&utm_medium=referral&utm_campaign=onefeedapi-python) · [中文文档](https://onefeedapi.com/zh/docs/?utm_source=github&utm_medium=referral&utm_campaign=onefeedapi-python) · [Pricing](https://onefeedapi.com/pricing/?utm_source=github&utm_medium=referral&utm_campaign=onefeedapi-python) · [Console](https://onefeedapi.com/console/?utm_source=github&utm_medium=referral&utm_campaign=onefeedapi-python)
 
 Contact: support@onefeedapi.com
+
+**[Python 保存分页进度](https://onefeedapi.com/zh/guides/xiaohongshu-api-python/?utm_source=github&utm_medium=referral&utm_campaign=onefeedapi-python&utm_content=field_note)**
+
+保存下一页游标时同时记录原关键词和排序。换关键词后从第一页开始，避免把旧查询的游标带到新任务里。
+
+Store the query alongside the cursor and reset both when changing topics.
