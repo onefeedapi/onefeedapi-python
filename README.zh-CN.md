@@ -1,0 +1,34 @@
+# 用 Python 搜索小红书笔记并处理分页
+
+[English](README.en.md) · [OneFeedAPI](README.md)
+
+先处理当前页的笔记编号与标题，再检查是否还有下一页。只有继续翻页时才传回游标。保持关键词和排序不变，记录已经用过的游标，防止重复请求。
+
+## 示例与结果核对
+
+在仓库根目录运行。
+```sh
+python3 -m unittest test_sdk
+```
+以下代码可单独运行。第二页沿用查询条件，游标已经出现过就停止。
+```python
+page = {"code":"ok","data":{"items":[{"id":"n1","title":"雪地徒步"}]},
+        "page":{"has_more":True,"next_cursor":"example-2"}}
+seen = set()
+if page.get("code") != "ok" or not isinstance(page.get("data",{}).get("items"), list):
+    raise ValueError("Check request ID and billing receipt")
+for note in page["data"]["items"]:
+    print(note["id"], note.get("title"))
+cursor = page["page"].get("next_cursor")
+if page["page"].get("has_more") and cursor and cursor not in seen:
+    seen.add(cursor)
+    print({"query":"雪地徒步","cursor":cursor})
+```
+
+## 相关接口与参数
+
+- [小红书笔记搜索](https://onefeedapi.com/zh/apis/xiaohongshu/notes/search/?utm_source=github&utm_medium=referral&utm_campaign=onefeedapi-python&utm_content=reference_zh)
+
+仅使用已授权的公开数据。样例中的记录是虚构的。实时请求可能计费，翻页前请查看单次费用并设置预算。
+
+[免费注册并领取试用额度](https://onefeedapi.com/console/?utm_source=github&utm_medium=referral&utm_campaign=onefeedapi-python&utm_content=guide_zh) · [查看定价](https://onefeedapi.com/zh/pricing/?utm_source=github&utm_medium=referral&utm_campaign=onefeedapi-python&utm_content=guide_zh)

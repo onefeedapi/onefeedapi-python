@@ -1,4 +1,16 @@
-# OneFeedAPI for Python
+# 用 Python 搜索小红书笔记并处理分页 · Xiaohongshu note search and pagination in Python
+
+[中文教程](README.zh-CN.md) · [English guide](README.en.md)
+
+[免费注册并领取试用额度](https://onefeedapi.com/console/?utm_source=github&utm_medium=referral&utm_campaign=onefeedapi-python&utm_content=readme_zh) · [查看定价](https://onefeedapi.com/zh/pricing/?utm_source=github&utm_medium=referral&utm_campaign=onefeedapi-python&utm_content=readme_zh) · [Sign up for trial credit](https://onefeedapi.com/en/console/?utm_source=github&utm_medium=referral&utm_campaign=onefeedapi-python&utm_content=readme_en) · [Pricing](https://onefeedapi.com/pricing/?utm_source=github&utm_medium=referral&utm_campaign=onefeedapi-python&utm_content=readme_en)
+
+先处理当前页的笔记编号与标题，再检查是否还有下一页。只有继续翻页时才传回游标。保持关键词和排序不变，记录已经用过的游标，防止重复请求。
+
+Read note IDs and titles from the current page before inspecting pagination. Keep the query and sort order fixed, and stop when a cursor repeats. Every additional page needs its own budget.
+
+| 中文接口文档 | API reference |
+|---|---|
+| [小红书笔记搜索](https://onefeedapi.com/zh/apis/xiaohongshu/notes/search/?utm_source=github&utm_medium=referral&utm_campaign=onefeedapi-python&utm_content=reference_zh) | [Xiaohongshu note search](https://onefeedapi.com/apis/xiaohongshu/notes/search/?utm_source=github&utm_medium=referral&utm_campaign=onefeedapi-python&utm_content=reference_en) |
 
 [Python SDK on PyPI](https://pypi.org/project/onefeedapi/) · Python 3.9+
 
@@ -29,7 +41,7 @@ GET endpoints only. Keep identifiers as strings. Reuse idempotency_key only for 
 
 中文：查询目录免费。每次仅取一页，下一页沿用参数加 cursor。空结果或确认计费的异常也可能收费。
 
-[Docs](https://onefeedapi.com/docs/?utm_source=github&utm_medium=referral&utm_campaign=onefeedapi-python) · [中文文档](https://onefeedapi.com/zh/docs/?utm_source=github&utm_medium=referral&utm_campaign=onefeedapi-python) · [Pricing](https://onefeedapi.com/pricing/?utm_source=github&utm_medium=referral&utm_campaign=onefeedapi-python) · [Console](https://onefeedapi.com/console/?utm_source=github&utm_medium=referral&utm_campaign=onefeedapi-python)
+[Docs](https://onefeedapi.com/docs/?utm_source=github&utm_medium=referral&utm_campaign=onefeedapi-python) · [中文文档](https://onefeedapi.com/zh/docs/?utm_source=github&utm_medium=referral&utm_campaign=onefeedapi-python) · [Pricing](https://onefeedapi.com/pricing/?utm_source=github&utm_medium=referral&utm_campaign=onefeedapi-python)
 
 Contact: support@onefeedapi.com
 

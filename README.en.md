@@ -1,0 +1,34 @@
+# Xiaohongshu note search and pagination in Python
+
+[简体中文](README.zh-CN.md) · [OneFeedAPI](README.md)
+
+Read note IDs and titles from the current page before inspecting pagination. Keep the query and sort order fixed, and stop when a cursor repeats. Every additional page needs its own budget.
+
+## Try the example and check the result
+
+Run from the repository root.
+```sh
+python3 -m unittest test_sdk
+```
+Run this standalone example. Reuse the query for page two and reject any cursor you have seen before.
+```python
+page = {"code":"ok","data":{"items":[{"id":"n1","title":"雪地徒步"}]},
+        "page":{"has_more":True,"next_cursor":"example-2"}}
+seen = set()
+if page.get("code") != "ok" or not isinstance(page.get("data",{}).get("items"), list):
+    raise ValueError("Check request ID and billing receipt")
+for note in page["data"]["items"]:
+    print(note["id"], note.get("title"))
+cursor = page["page"].get("next_cursor")
+if page["page"].get("has_more") and cursor and cursor not in seen:
+    seen.add(cursor)
+    print({"query":"雪地徒步","cursor":cursor})
+```
+
+## Endpoint reference
+
+- [Xiaohongshu note search](https://onefeedapi.com/apis/xiaohongshu/notes/search/?utm_source=github&utm_medium=referral&utm_campaign=onefeedapi-python&utm_content=reference_en)
+
+Use only public data you are authorized to process. Sample records are fictional. Live calls may incur charges. Review the price and set a budget before requesting another page.
+
+[Sign up for trial credit](https://onefeedapi.com/en/console/?utm_source=github&utm_medium=referral&utm_campaign=onefeedapi-python&utm_content=guide_en) · [Pricing](https://onefeedapi.com/pricing/?utm_source=github&utm_medium=referral&utm_campaign=onefeedapi-python&utm_content=guide_en)
