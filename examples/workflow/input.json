@@ -1,0 +1,24 @@
+{
+  "videos": [
+    {
+      "platform": "douyin",
+      "id": "7000000000000000001",
+      "previous_views": 100
+    },
+    {
+      "platform": "tiktok",
+      "id": "7000000000000000002",
+      "previous_views": 100
+    },
+    {
+      "platform": "youtube",
+      "id": "example0123",
+      "previous_views": 100
+    },
+    {
+      "platform": "instagram",
+      "id": "SampleCode",
+      "previous_views": 100
+    }
+  ]
+}

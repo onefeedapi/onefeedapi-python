@@ -1,6 +1,14 @@
-# Xiaohongshu note search and pagination in Python
+# Python SDK for video view tracking and RedNote search
 
 [简体中文](README.zh-CN.md) · [OneFeedAPI](README.md)
+
+## [Track view changes across Douyin, TikTok, YouTube and Instagram](examples/workflow/README.md)
+
+Each row takes a platform, a string ID and optional `previous_views`. Use numeric IDs for Douyin and TikTok, an eleven-character YouTube ID and the shortcode for Instagram. The first baseline wins for duplicate platform/ID pairs.
+
+```sh
+python3 examples/workflow/runner.py
+```
 
 Read note IDs and titles from the current page before inspecting pagination. Keep the query and sort order fixed, and stop when a cursor repeats. Every additional page needs its own budget.
 

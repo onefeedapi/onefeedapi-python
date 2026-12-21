@@ -1,0 +1,78 @@
+[
+  {
+    "data": {
+      "item": {
+        "id": "7000000000000000001",
+        "metrics": {
+          "views": 150,
+          "likes": 8
+        }
+      }
+    },
+    "code": "ok",
+    "meta": {
+      "fetched_at": "2026-01-01T08:00:00Z",
+      "billing": {
+        "currency": "USD",
+        "amount": "0.002"
+      }
+    }
+  },
+  {
+    "data": {
+      "item": {
+        "id": "7000000000000000002",
+        "metrics": {
+          "views": 98,
+          "likes": 8
+        }
+      }
+    },
+    "code": "ok",
+    "meta": {
+      "fetched_at": "2026-01-01T08:01:00Z",
+      "billing": {
+        "currency": "USD",
+        "amount": "0.002"
+      }
+    }
+  },
+  {
+    "data": {
+      "item": {
+        "id": "example0123",
+        "metrics": {
+          "views": 200,
+          "likes": 8
+        }
+      }
+    },
+    "code": "ok",
+    "meta": {
+      "fetched_at": "2026-01-01T08:02:00Z",
+      "billing": {
+        "currency": "USD",
+        "amount": "0.002"
+      }
+    }
+  },
+  {
+    "data": {
+      "item": {
+        "id": "SampleCode",
+        "metrics": {
+          "views": null,
+          "likes": 8
+        }
+      }
+    },
+    "code": "ok",
+    "meta": {
+      "fetched_at": "2026-01-01T08:03:00Z",
+      "billing": {
+        "currency": "USD",
+        "amount": "0.002"
+      }
+    }
+  }
+]

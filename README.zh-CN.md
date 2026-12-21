@@ -1,6 +1,14 @@
-# 用 Python 搜索小红书笔记并处理分页
+# Python 社媒数据 SDK、跨平台播放量监测和小红书搜索
 
 [English](README.en.md) · [OneFeedAPI](README.md)
+
+## [批量监测抖音、TikTok、YouTube 和 Instagram 播放量变化](examples/workflow/README.zh-CN.md)
+
+一份投放清单可以同时放四个平台。每条记录填写 `platform` 和字符串 `id`。抖音和 TikTok 用数字作品编号，YouTube 用 11 位视频编号，Instagram 用链接里的帖子短码。可填上次的 `previous_views`。同平台同编号只读一次，基准取第一条。
+
+```sh
+python3 examples/workflow/runner.py
+```
 
 先处理当前页的笔记编号与标题，再检查是否还有下一页。只有继续翻页时才传回游标。保持关键词和排序不变，记录已经用过的游标，防止重复请求。
 
