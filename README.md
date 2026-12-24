@@ -64,3 +64,13 @@ Contact: support@onefeedapi.com
 保存下一页游标时同时记录原关键词和排序。换关键词后从第一页开始，避免把旧查询的游标带到新任务里。
 
 Store the query alongside the cursor and reset both when changing topics.
+
+## [两份话题样本重复了多少？ · Measure overlap across two hashtag exports](https://github.com/onefeedapi/creator-desk/blob/main/hashtag-overlap/SKILL.md)
+
+用字符串保存作品 ID。两组分别为 01、02 和 02、03 时，共有 1 条，合并去重后 3 条，第二组只新增 03。请先对齐时间窗。
+
+Keep video IDs as strings. With [“01”, “02”] and [“02”, “03”] from the same period, one of three unique videos overlaps. Only “03” expands the sample.
+
+```sh
+npx skills add onefeedapi/creator-desk --skill hashtag-overlap
+```

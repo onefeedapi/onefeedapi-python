@@ -40,3 +40,11 @@ if page["page"].get("has_more") and cursor and cursor not in seen:
 Use only public data you are authorized to process. Sample records are fictional. Live calls may incur charges. Review the price and set a budget before requesting another page.
 
 [Sign up for trial credit](https://onefeedapi.com/en/console/?utm_source=github&utm_medium=referral&utm_campaign=onefeedapi-python&utm_content=guide_en&capability=xiaohongshu.notes.search) · [Pricing](https://onefeedapi.com/pricing/?utm_source=github&utm_medium=referral&utm_campaign=onefeedapi-python&utm_content=guide_en)
+
+## [Measure overlap across two hashtag exports](https://github.com/onefeedapi/creator-desk/blob/main/hashtag-overlap/SKILL.md)
+
+Keep video IDs as strings. With [“01”, “02”] and [“02”, “03”] from the same period, one of three unique videos overlaps. Only “03” expands the sample.
+
+```sh
+npx skills add onefeedapi/creator-desk --skill hashtag-overlap
+```

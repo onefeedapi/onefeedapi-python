@@ -40,3 +40,11 @@ if page["page"].get("has_more") and cursor and cursor not in seen:
 仅使用已授权的公开数据。样例中的记录是虚构的。实时请求可能计费，翻页前请查看单次费用并设置预算。
 
 [免费注册并领取试用额度](https://onefeedapi.com/console/?utm_source=github&utm_medium=referral&utm_campaign=onefeedapi-python&utm_content=guide_zh&capability=xiaohongshu.notes.search) · [查看定价](https://onefeedapi.com/zh/pricing/?utm_source=github&utm_medium=referral&utm_campaign=onefeedapi-python&utm_content=guide_zh)
+
+## [两份话题样本重复了多少？](https://github.com/onefeedapi/creator-desk/blob/main/hashtag-overlap/SKILL.md)
+
+用字符串保存作品 ID。两组分别为 01、02 和 02、03 时，共有 1 条，合并去重后 3 条，第二组只新增 03。请先对齐时间窗。
+
+```sh
+npx skills add onefeedapi/creator-desk --skill hashtag-overlap
+```
