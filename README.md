@@ -1,5 +1,9 @@
 # Python 社媒数据 SDK、跨平台播放量监测和小红书搜索 · Python SDK for video view tracking and RedNote search
 
+OneFeedAPI 提供小红书笔记搜索、抖音热榜和微信公众号文章查询等 296 项接口，覆盖 22 个平台。可先查看[实时价格](https://onefeedapi.com/zh/pricing/)，再决定是否调用。请求失败不扣费。成功返回空列表可能计费，批量任务按成功子请求结算。
+
+Search RedNote notes, check Douyin trends or retrieve WeChat articles across 22 platforms and 296 operations. Check [live prices](https://onefeedapi.com/pricing/) before making a request. Failed requests are free. Successful empty pages can cost credits. Batch jobs charge only for successful components.
+
 [中文教程](README.zh-CN.md) · [English guide](README.en.md)
 
 [免费注册并领取试用额度](https://onefeedapi.com/console/?utm_source=github&utm_medium=referral&utm_campaign=onefeedapi-python&utm_content=readme_zh) · [查看定价](https://onefeedapi.com/zh/pricing/?utm_source=github&utm_medium=referral&utm_campaign=onefeedapi-python&utm_content=readme_zh) · [Sign up for trial credit](https://onefeedapi.com/en/console/?utm_source=github&utm_medium=referral&utm_campaign=onefeedapi-python&utm_content=readme_en) · [Pricing](https://onefeedapi.com/pricing/?utm_source=github&utm_medium=referral&utm_campaign=onefeedapi-python&utm_content=readme_en)
@@ -49,7 +53,7 @@ For local development, clone this repository and run `python -m unittest` offlin
 
 GET endpoints only. Keep identifiers as strings. Reuse idempotency_key only for an identical retry. No automatic retries. APIError includes request_id and billing when provided.
 
-中文：查询目录免费。每次仅取一页，下一页沿用参数加 cursor。空结果或确认计费的异常也可能收费。
+中文：查询目录免费。每次仅取一页，下一页沿用参数加 cursor。失败请求不扣费，成功返回空列表可能计费。
 
 [Docs](https://onefeedapi.com/docs/?utm_source=github&utm_medium=referral&utm_campaign=onefeedapi-python) · [中文文档](https://onefeedapi.com/zh/docs/?utm_source=github&utm_medium=referral&utm_campaign=onefeedapi-python) · [Pricing](https://onefeedapi.com/pricing/?utm_source=github&utm_medium=referral&utm_campaign=onefeedapi-python)
 
