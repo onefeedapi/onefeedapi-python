@@ -1,5 +1,16 @@
 # Python SDK for video view tracking and RedNote search
 
+[Compare Douyin creator rates, transcribe a batch or export Channels comments](exporters/RESEARCH.md) · Python 3.9+
+
+**Install one exporter from PyPI** · [RedNote comments](https://pypi.org/project/onefeedapi-rednote-comments/) · [Douyin comments](https://pypi.org/project/onefeedapi-douyin-comments/) · [Bilibili comments](https://pypi.org/project/onefeedapi-bilibili-comments/) · [WeChat Channels transcript](https://pypi.org/project/onefeedapi-channels-transcript/) · [WeChat articles](https://pypi.org/project/onefeedapi-wechat-articles/)
+
+```sh
+python3 -m pip install onefeedapi-rednote-comments
+onefeedapi-rednote-comments 0123456789abcdef01234567 --pages 2
+```
+
+This prints a two-page cost ceiling offline. To export a CSV, use your own public note ID and follow the [live and recovery instructions](exporters/README.md#onefeedapi-social-data-exporters).
+
 [简体中文](README.zh-CN.md) · [OneFeedAPI](README.md)
 
 ## [Track view changes across Douyin, TikTok, YouTube and Instagram](examples/workflow/README.md)

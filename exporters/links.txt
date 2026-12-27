@@ -1,0 +1,3 @@
+https://weixin.qq.com/sph/EXAMPLE1
+https://weixin.qq.com/sph/EXAMPLE1?from=share
+https://weixin.qq.com/sph/EXAMPLE2

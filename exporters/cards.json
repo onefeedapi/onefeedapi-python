@@ -1,0 +1,6 @@
+{
+  "A":{"currency":"CNY","rates":[{"name":"30s","settlement":"flat","open":true,"amount":"5800"}]},
+  "B":{"currency":"CNY","rates":[{"name":"photo","settlement":"flat","open":true,"amount":"4000"}]},
+  "C":{"currency":"CNY","rates":[{"name":"30s","settlement":"flat","open":true,"amount":"6500"}]},
+  "D":{"currency":"CNY","rates":[{"name":"30s","settlement":"flat","open":true,"amount":null}]}
+}

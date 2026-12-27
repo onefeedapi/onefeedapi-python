@@ -62,7 +62,7 @@ def export(folder, records, transcript):
 def run(spec, argv=None, send=fetch, sleep=time.sleep):
     source, route, cap = spec
     article = route.startswith('wechat_mp/')
-    transcript = route.startswith('wechat_channels/')
+    transcript = route.startswith('wechat_channels/videos/transcript/')
     parser = argparse.ArgumentParser(description='Preview a maximum USD budget offline. Use a fresh directory per run.')
     parser.add_argument('target', help='Public ID or supported share link')
     parser.add_argument('--out', type=Path, default=Path(source))

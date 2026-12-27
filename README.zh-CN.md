@@ -1,5 +1,16 @@
 # Python 社媒数据 SDK、跨平台播放量监测和小红书搜索
 
+[达人报价筛选、视频号批量转写与评论导出](exporters/RESEARCH.md) · Python 3.9+
+
+**Install one exporter from PyPI** · [RedNote comments](https://pypi.org/project/onefeedapi-rednote-comments/) · [Douyin comments](https://pypi.org/project/onefeedapi-douyin-comments/) · [Bilibili comments](https://pypi.org/project/onefeedapi-bilibili-comments/) · [WeChat Channels transcript](https://pypi.org/project/onefeedapi-channels-transcript/) · [WeChat articles](https://pypi.org/project/onefeedapi-wechat-articles/)
+
+```sh
+python3 -m pip install onefeedapi-rednote-comments
+onefeedapi-rednote-comments 0123456789abcdef01234567 --pages 2
+```
+
+This prints a two-page cost ceiling offline. To export a CSV, use your own public note ID and follow the [live and recovery instructions](exporters/README.md#onefeedapi-social-data-exporters).
+
 [English](README.en.md) · [OneFeedAPI](README.md)
 
 ## [批量监测抖音、TikTok、YouTube 和 Instagram 播放量变化](examples/workflow/README.zh-CN.md)

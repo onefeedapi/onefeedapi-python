@@ -1,5 +1,16 @@
 # OneFeedAPI social data exporters
 
+[达人报价筛选、视频号批量转写与评论导出](RESEARCH.md) · Python 3.9+
+
+**Install one exporter from PyPI** · [RedNote comments](https://pypi.org/project/onefeedapi-rednote-comments/) · [Douyin comments](https://pypi.org/project/onefeedapi-douyin-comments/) · [Bilibili comments](https://pypi.org/project/onefeedapi-bilibili-comments/) · [WeChat Channels transcript](https://pypi.org/project/onefeedapi-channels-transcript/) · [WeChat articles](https://pypi.org/project/onefeedapi-wechat-articles/)
+
+```sh
+python3 -m pip install onefeedapi-rednote-comments
+onefeedapi-rednote-comments 0123456789abcdef01234567 --pages 2
+```
+
+This prints a two-page cost ceiling offline. To export a CSV, use your own public note ID and follow the [live and recovery instructions](README.md#onefeedapi-social-data-exporters).
+
 Download the matching wheel from [the verified release](https://github.com/onefeedapi/onefeedapi-python/releases/tag/exporters-v0.1.0). Install that file with `python -m pip install ./filename.whl` on Python 3.9 or newer. No runtime dependencies. Every example below is an offline preview. Use public data you have permission to process.
 
 | Command | Input and output | Documentation |
