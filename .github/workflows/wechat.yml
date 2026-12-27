@@ -1,0 +1,20 @@
+name: Publish verified wechat wheel
+on: workflow_dispatch
+permissions: {}
+jobs:
+  publish:
+    if: github.repository == 'onefeedapi/onefeedapi-python' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - name: Verify release artifacts
+        run: |
+          set -eu
+          mkdir dist
+          wheel=onefeedapi_wechat_articles-0.1.0-py3-none-any.whl
+          curl --proto '=https' -fsSL --retry 3 "https://github.com/onefeedapi/onefeedapi-python/releases/download/exporters-v0.1.0/$wheel" -o "dist/$wheel"
+          echo "ec22b508f6494c0291d29dbc0020139bf0a55e259657e14d379c87cdd21fc14f  dist/$wheel" | sha256sum -c -
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086

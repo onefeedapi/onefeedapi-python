@@ -1,4 +1,4 @@
-name: Publish verified exporter wheels
+name: Publish verified rednote wheel
 on: workflow_dispatch
 permissions: {}
 jobs:
@@ -13,15 +13,8 @@ jobs:
       - name: Verify release artifacts
         run: |
           set -eu
-          mkdir -p exporters/dist
-          curl --proto '=https' -fsSL --retry 3 "https://raw.githubusercontent.com/onefeedapi/onefeedapi-python/${GITHUB_SHA}/exporters/SHA256SUMS" -o sums
-          while read -r hash file; do
-            [[ "$file" =~ ^exporters/dist/onefeedapi_[a-z_]+-0\.1\.0-py3-none-any\.whl$ ]]
-            curl --proto '=https' -fsSL --retry 3 "https://github.com/onefeedapi/onefeedapi-python/releases/download/exporters-v0.1.0/${file##*/}" -o "$file"
-          done < sums
-          test "$(wc -l < sums)" -eq 5
-          sha256sum -c sums
-          mv exporters/dist dist
+          mkdir dist
+          wheel=onefeedapi_rednote_comments-0.1.0-py3-none-any.whl
+          curl --proto '=https' -fsSL --retry 3 "https://github.com/onefeedapi/onefeedapi-python/releases/download/exporters-v0.1.0/$wheel" -o "dist/$wheel"
+          echo "c4b2ebb456db5759316580bfccde4fbe241b15e0ab2d05bb986506b7272d36c2  dist/$wheel" | sha256sum -c -
       - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086
-        with:
-          skip-existing: true
