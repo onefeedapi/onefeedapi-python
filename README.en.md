@@ -48,3 +48,5 @@ Keep video IDs as strings. With [“01”, “02”] and [“02”, “03”] fr
 ```sh
 npx skills add onefeedapi/creator-desk --skill hashtag-overlap
 ```
+
+[Export comments, WeChat article reads and timed transcripts · 评论、公众号阅读数与视频号转写工具](exporters/README.md)

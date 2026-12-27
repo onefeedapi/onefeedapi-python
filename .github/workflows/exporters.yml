@@ -1,0 +1,27 @@
+name: Publish verified exporter wheels
+on: workflow_dispatch
+permissions: {}
+jobs:
+  publish:
+    if: github.repository == 'onefeedapi/onefeedapi-python' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - name: Verify release artifacts
+        run: |
+          set -eu
+          mkdir -p exporters/dist
+          curl --proto '=https' -fsSL --retry 3 "https://raw.githubusercontent.com/onefeedapi/onefeedapi-python/${GITHUB_SHA}/exporters/SHA256SUMS" -o sums
+          while read -r hash file; do
+            [[ "$file" =~ ^exporters/dist/onefeedapi_[a-z_]+-0\.1\.0-py3-none-any\.whl$ ]]
+            curl --proto '=https' -fsSL --retry 3 "https://github.com/onefeedapi/onefeedapi-python/releases/download/exporters-v0.1.0/${file##*/}" -o "$file"
+          done < sums
+          test "$(wc -l < sums)" -eq 5
+          sha256sum -c sums
+          mv exporters/dist dist
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086
+        with:
+          skip-existing: true
