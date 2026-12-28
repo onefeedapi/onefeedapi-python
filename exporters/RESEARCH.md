@@ -8,6 +8,22 @@
 
 In this fictional shortlist A qualifies at 5,800. C is over budget and D needs a quote. B offers photos only, so it drops out even though it costs less. Match format and settlement labels exactly as they appear on the cards. Save the creator-to-card mapping as JSON, or replace cards.json with a text file of numeric Xingtu creator IDs for a live lookup. Redirect stdout from the offline JSON comparison to save the report. A listed rate does not guarantee availability.
 
+### Review the result in your agent · 在智能体中复核报价
+
+Install only the [rate card skill](https://github.com/onefeedapi/skills/tree/main/xingtu-rate-card) if you want an explanation alongside the Python result.
+
+```sh
+npx skills add onefeedapi/skills --skill xingtu-rate-card
+```
+
+> Work offline with cards.json only. For a CNY 6,000 flat-fee 30-second video, explain which creator qualifies and why the lowest number in the file is misleading. Do not fetch new data.
+
+Expected result — A qualifies at 5,800. B quotes a photo, C is 500 over budget and D needs a quote. Missing prices must never sort as free.
+
+只用本地报价表复核。B 的图文报价不参与视频比较，D 缺少报价。若要查历史成本，请先区分历史 CPM 与本次合同报价。
+
+[Choose a different task, including cost trends and cut sheets · 其他数据分析技能](https://github.com/onefeedapi/skills/blob/main/FIELD-GUIDE.md)
+
 ## Which clip contains the sentence I want to quote?
 
     python3 research.py batch links.txt
