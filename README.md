@@ -1,5 +1,7 @@
 # Python 社媒数据 SDK、跨平台播放量监测和小红书搜索 · Python SDK for video view tracking and RedNote search
 
+[Index saved RedNote and WeChat results in Haystack · 将已保存的搜索结果导入 Haystack](integrations/haystack/)
+
 [Select an agent skill by task · 按任务安装技能](https://github.com/onefeedapi/skills/blob/main/FIELD-GUIDE.md)
 
 [达人报价筛选、视频号批量转写与评论导出](exporters/RESEARCH.md) · Python 3.9+
