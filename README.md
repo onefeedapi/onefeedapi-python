@@ -1,5 +1,30 @@
 # Python 社媒数据 SDK、跨平台播放量监测和小红书搜索 · Python SDK for video view tracking and RedNote search
 
+Install with `python -m pip install -U onefeedapi` (Python 3.9+).
+
+## Find small creators with unusually strong engagement · 低粉高赞筛选
+
+```sh
+onefeed-batch --demo --out stove
+onefeed-batch --saved stove/records.json --max-followers 3000 --min-likes 600 --ratio 0.3 --out review
+```
+
+A stove clip with 720 likes and 1,500 followers scores 0.48. A post with 1,200 likes but no follower count stays **unknown**. The ratio is a shortlist signal, not a view rate. Check the publication date before comparing clips. The demo and re-ranking use local files only.
+
+## Search four networks and sample comments · 跨平台搜索和评论导出
+
+```sh
+onefeed-batch --query "camp stove" --platforms douyin,rednote,tiktok,youtube --comments 2 --cap 0.02 --out study
+```
+
+This command only estimates the ceiling. Four search pages plus one comments page for each of the first two distinct post IDs per platform means at most 12 requests, capped at USD 0.24 in this example. A cap is not a quote. For a paid run set ONEFEED_API_KEY locally and append `--budget 0.24 --yes`. A route above the cap can fail. Successful empty pages may be billed. No profile calls are made.
+
+每个平台只搜索第一页。按平台和作品编号连接 posts.csv 与 comments.csv，空白代表未采样，0 代表采样后没有评论。粉丝数或点赞数缺失时标为 unknown。保留 records.json 便于重新筛选。使用相同账号、参数和目录可续取已保存的结果。若存在未确认请求，先核对账单，不要直接删除 pending 文件重试。不要并发使用同一目录，不要公开结果或凭据。
+
+Keep the output private. Repeat the same command in the same directory with the same account to reuse completed pages. An uncertain request blocks automatic replay. Check usage before making a fresh run. Only process public data you are authorized to use.
+
+[Search parameters](https://onefeedapi.com/apis/douyin/videos/search/?utm_source=github&utm_medium=referral&utm_campaign=onefeedapi-python&utm_content=batch) · [Review prices](https://onefeedapi.com/pricing/?utm_source=github&utm_medium=referral&utm_campaign=onefeedapi-python&utm_content=batch)
+
 [Index saved RedNote and WeChat results in Haystack · 将已保存的搜索结果导入 Haystack](integrations/haystack/)
 
 [Select an agent skill by task · 按任务安装技能](https://github.com/onefeedapi/skills/blob/main/FIELD-GUIDE.md)
@@ -15,9 +40,9 @@ onefeedapi-rednote-comments 0123456789abcdef01234567 --pages 2
 
 This prints a two-page cost ceiling offline. To export a CSV, use your own public note ID and follow the [live and recovery instructions](exporters/README.md#onefeedapi-social-data-exporters).
 
-OneFeedAPI 提供小红书笔记搜索、抖音热榜和微信公众号文章查询等 296 项接口，覆盖 22 个平台。可先查看[实时价格](https://onefeedapi.com/zh/pricing/)，再决定是否调用。请求失败不扣费。成功返回空列表可能计费，批量任务按成功子请求结算。
+OneFeedAPI 提供小红书笔记搜索、抖音热榜和微信公众号文章查询等 多个平台的接口。可先查看[实时价格](https://onefeedapi.com/zh/pricing/?utm_source=github&utm_medium=referral&utm_campaign=onefeedapi-python)，再决定是否调用。请求失败不扣费。成功返回空列表可能计费，批量任务按成功子请求结算。
 
-Search RedNote notes, check Douyin trends or retrieve WeChat articles across 22 platforms and 296 operations. Check [live prices](https://onefeedapi.com/pricing/) before making a request. Failed requests are free. Successful empty pages can cost credits. Batch jobs charge only for successful components.
+Search RedNote notes, check Douyin trends or retrieve WeChat articles across the supported platforms. Check [live prices](https://onefeedapi.com/pricing/?utm_source=github&utm_medium=referral&utm_campaign=onefeedapi-python) before making a request. Failed requests are free. Successful empty pages can cost credits. Batch jobs charge only for successful components.
 
 [中文教程](README.zh-CN.md) · [English guide](README.en.md)
 

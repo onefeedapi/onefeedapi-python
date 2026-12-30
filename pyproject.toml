@@ -4,14 +4,17 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "onefeedapi"
-version = "0.1.1"
+version = "0.2.0"
 description = "A Python client for OneFeedAPI social data"
 requires-python = ">=3.9"
-readme = "README.md"
+readme = "PYPI.md"
 authors = [{name = "OneFeedAPI"}]
 
 [project.urls]
-Homepage = "https://onefeedapi.com/"
+Homepage = "https://onefeedapi.com/?utm_source=pypi&utm_medium=referral&utm_campaign=onefeedapi-python"
 Repository = "https://github.com/onefeedapi/onefeedapi-python"
 [tool.setuptools]
-py-modules = ["onefeedapi"]
+py-modules = ["onefeedapi", "onefeed_batch"]
+
+[project.scripts]
+onefeed-batch = "onefeed_batch:main"
